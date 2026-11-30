@@ -31,6 +31,18 @@
 $ npm install
 ```
 
+## Database configuration
+
+The app connects to `mongodb://127.0.0.1:27017/nest` by default. To use another
+MongoDB server, set `MONGODB_URI` in your local `.env` file, for example:
+
+```env
+MONGODB_URI=mongodb://127.0.0.1:27017/nest
+```
+
+For MongoDB Atlas, use the connection string provided by your Atlas cluster.
+Keep credentials out of source control.
+
 ## Compile and run the project
 
 ```bash

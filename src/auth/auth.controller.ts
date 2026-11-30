@@ -14,7 +14,7 @@ import { AuthService } from './auth.service';
 import { CreateAuthDto } from './dto/create-auth.dto';
 import { UpdateAuthDto } from './dto/update-auth.dto';
 import { AuthGuard } from '@nestjs/passport';
-
+import { Throttle, SkipThrottle } from '@nestjs/throttler';
 ////////////////////////////////////////////////////////////
 
 // Authentication controller for handling user login and Google OAuth
@@ -29,6 +29,7 @@ export class AuthController {
   // User login with email and password
 
   ////////////////////////////////////////////////////////////
+   @Throttle({ default: { limit: 3, ttl: 60000 } })
   @Post('login')
   Login(@Body() createAuthDto: CreateAuthDto) {
     return this.authService.Login(createAuthDto);
