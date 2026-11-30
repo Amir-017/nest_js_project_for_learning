@@ -17,34 +17,34 @@ export class AuthService {
   // User login with email and password
 
   ////////////////////////////////////////////////////////////
-  async Login({ email, password }: CreateAuthDto) {
-    if (!email || !password) {
-      throw new BadRequestException('Email and password are required');
-    }
+  async Login(createAuthDto: CreateAuthDto) {
+    // if (!email || !password) {
+    //   throw new BadRequestException('Email and password are required');
+    // }
 
-    const user = await this.userModel.findOne({ email });
-    if (!user) {
-      throw new BadRequestException('Invalid email or password');
-    }
+    // const user = await this.userModel.findOne({ email });
+    // if (!user) {
+    //   throw new BadRequestException('Invalid email or password');
+    // }
 
-    if (!user.password) {
-      throw new BadRequestException(
-        'This account uses Google login. Please login with Google.',
-      );
-    }
+    // if (!user.password) {
+    //   throw new BadRequestException(
+    //     'This account uses Google login. Please login with Google.',
+    //   );
+    // }
 
-    const isMatch = await bcrypt.compare(password, user.password ?? '');
-    if (!isMatch) {
-      throw new BadRequestException('Invalid email or password');
-    }
+    // const isMatch = await bcrypt.compare(password, user.password ?? '');
+    // if (!isMatch) {
+    //   throw new BadRequestException('Invalid email or password');
+    // }
 
-    const payload = { email: user.email, id: user._id, role: user.role };
-    const token = this.jwtService.sign(payload, {
-      secret: process.env.API_KEY,
-      expiresIn: '1h',
-    });
+    // const payload = { email: user.email, id: user._id, role: user.role };
+    // const token = this.jwtService.sign(payload, {
+    //   secret: process.env.API_KEY,
+    //   expiresIn: '1h',
+    // });
 
-    return { accessToken: token };
+    // return { accessToken: token };
   }
 
   ////////////////////////////////////////////////////////////
